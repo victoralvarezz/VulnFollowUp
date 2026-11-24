@@ -1,0 +1,2 @@
+-- Pendiente de los datos iniciales acordados para el proyecto.
+-- No se copian datos de la base real ni se inventan registros de ejemplo.
