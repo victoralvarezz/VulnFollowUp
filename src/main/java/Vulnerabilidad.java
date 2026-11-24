@@ -1,0 +1,82 @@
+import java.sql.Date;
+
+public class Vulnerabilidad {
+
+    private int id;
+    private String codigo;
+    private String titulo;
+    private String descripcion;
+    private Date fechaDeteccion;
+    private String estado;
+    private String responsable;
+
+    public Vulnerabilidad() {
+    }
+
+    public Vulnerabilidad(int id, String codigo, String titulo, String descripcion,
+                          Date fechaDeteccion, String estado, String responsable) {
+        this.id = id;
+        this.codigo = codigo;
+        this.titulo = titulo;
+        this.descripcion = descripcion;
+        this.fechaDeteccion = fechaDeteccion;
+        this.estado = estado;
+        this.responsable = responsable;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
+    }
+
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public Date getFechaDeteccion() {
+        return fechaDeteccion;
+    }
+
+    public void setFechaDeteccion(Date fechaDeteccion) {
+        this.fechaDeteccion = fechaDeteccion;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        this.estado = estado;
+    }
+
+    public String getResponsable() {
+        return responsable;
+    }
+
+    public void setResponsable(String responsable) {
+        this.responsable = responsable;
+    }
+}
