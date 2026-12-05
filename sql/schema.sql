@@ -47,4 +47,16 @@ CREATE TABLE IF NOT EXISTS vulnerabilidad_activo (
     CONSTRAINT vulnerabilidad_activo_ibfk_2 FOREIGN KEY (activo_id) REFERENCES activos (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Falta la definición original de valoraciones_cvss. No se inventan columnas ni relaciones.
+CREATE TABLE IF NOT EXISTS valoraciones_cvss (
+                                                 id INT AUTO_INCREMENT PRIMARY KEY,
+                                                 vulnerabilidad_id INT NOT NULL,
+                                                 version VARCHAR(3) NOT NULL,
+    vector VARCHAR(255) NOT NULL,
+    puntuacion DECIMAL(3,1) NOT NULL,
+    severidad VARCHAR(20) NOT NULL,
+    fecha_valoracion DATE NOT NULL,
+    FOREIGN KEY (vulnerabilidad_id)
+    REFERENCES vulnerabilidades(id),
+    CHECK (version IN ('3.1', '4.0')),
+    CHECK (puntuacion BETWEEN 0 AND 10)
+    );
