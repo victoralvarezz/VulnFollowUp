@@ -1,3 +1,6 @@
+import es.dam.vulnfollowup.model.Proveedor;
+import es.dam.vulnfollowup.model.Vulnerabilidad;
+
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.PreparedStatement;

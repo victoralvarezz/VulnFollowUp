@@ -1,12 +1,21 @@
+package es.dam.vulnfollowup.model;
+import jakarta.persistence.*;
 import java.sql.Date;
-
+@Entity
+@Table(name = "vulnerabilidades")
 public class Vulnerabilidad {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
     private String codigo;
     private String titulo;
     private String descripcion;
+
+    @Column(name = "fecha_deteccion")
     private Date fechaDeteccion;
+
     private String estado;
     private String responsable;
 

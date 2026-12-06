@@ -1,6 +1,15 @@
+package es.dam.vulnfollowup.model;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "proveedores")
 public class Proveedor {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
     private String nombre;
     private String servicio;
     private String criticidad;
