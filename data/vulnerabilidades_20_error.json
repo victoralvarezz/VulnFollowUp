@@ -1,0 +1,222 @@
+[
+  {
+    "codigo": "VUL-LOTE-001",
+    "titulo": "Software desactualizado",
+    "descripcion": "Se detecta una version antigua de una aplicacion",
+    "fechaDeteccion": "2026-12-09",
+    "estado": "ABIERTA",
+    "responsable": "Equipo de sistemas",
+    "activosIds": [
+      1
+    ]
+  },
+  {
+    "codigo": "VUL-LOTE-002",
+    "titulo": "Sistema operativo sin parches",
+    "descripcion": "Faltan actualizaciones de seguridad del sistema",
+    "fechaDeteccion": "2026-12-09",
+    "estado": "ABIERTA",
+    "responsable": "Equipo de sistemas",
+    "activosIds": [
+      1
+    ]
+  },
+  {
+    "codigo": "VUL-LOTE-003",
+    "titulo": "Contrasena debil",
+    "descripcion": "La configuracion permite contrasenas poco robustas",
+    "fechaDeteccion": "2026-12-09",
+    "estado": "ABIERTA",
+    "responsable": "Equipo de sistemas",
+    "activosIds": [
+      1
+    ]
+  },
+  {
+    "codigo": "VUL-LOTE-004",
+    "titulo": "Permisos excesivos",
+    "descripcion": "Un usuario dispone de permisos innecesarios",
+    "fechaDeteccion": "2026-12-09",
+    "estado": "ABIERTA",
+    "responsable": "Equipo de sistemas",
+    "activosIds": [
+      1
+    ]
+  },
+  {
+    "codigo": "VUL-LOTE-005",
+    "titulo": "Servicio innecesario activo",
+    "descripcion": "Hay un servicio habilitado que no se utiliza",
+    "fechaDeteccion": "2026-12-09",
+    "estado": "ABIERTA",
+    "responsable": "Equipo de sistemas",
+    "activosIds": [
+      1
+    ]
+  },
+  {
+    "codigo": "VUL-LOTE-006",
+    "titulo": "Certificado caducado",
+    "descripcion": "El certificado del servicio necesita renovarse",
+    "fechaDeteccion": "2026-12-09",
+    "estado": "ABIERTA",
+    "responsable": "Equipo de sistemas",
+    "activosIds": [
+      1
+    ]
+  },
+  {
+    "codigo": "VUL-LOTE-007",
+    "titulo": "Registro de eventos desactivado",
+    "descripcion": "No se registran eventos relevantes de seguridad",
+    "fechaDeteccion": "2026-12-09",
+    "estado": "ABIERTA",
+    "responsable": "Equipo de sistemas",
+    "activosIds": [
+      1
+    ]
+  },
+  {
+    "codigo": "VUL-LOTE-008",
+    "titulo": "Copia de seguridad pendiente",
+    "descripcion": "No se ha realizado la copia de seguridad prevista",
+    "fechaDeteccion": "2026-12-09",
+    "estado": "ABIERTA",
+    "responsable": "Equipo de sistemas",
+    "activosIds": [
+      1
+    ]
+  },
+  {
+    "codigo": "VUL-LOTE-009",
+    "titulo": "Configuracion de firewall incorrecta",
+    "descripcion": "Las reglas del firewall necesitan revision",
+    "fechaDeteccion": "2026-12-09",
+    "estado": "ABIERTA",
+    "responsable": "Equipo de sistemas",
+    "activosIds": [
+      1
+    ]
+  },
+  {
+    "codigo": "VUL-LOTE-010",
+    "titulo": "Cuenta de usuario sin uso",
+    "descripcion": "Existe una cuenta antigua que sigue habilitada",
+    "fechaDeteccion": "2026-12-09",
+    "estado": "ABIERTA",
+    "responsable": "Equipo de sistemas",
+    "activosIds": [
+      1
+    ]
+  },
+  {
+    "codigo": "VUL-LOTE-011",
+    "titulo": "Dependencia desactualizada",
+    "descripcion": "Una libreria requiere una actualizacion",
+    "fechaDeteccion": "2026-12-09",
+    "estado": "ABIERTA",
+    "responsable": "Equipo de sistemas",
+    "activosIds": [
+      1
+    ]
+  },
+  {
+    "codigo": "VUL-LOTE-012",
+    "titulo": "Comunicacion sin cifrar",
+    "descripcion": "Un servicio utiliza comunicaciones sin cifrado",
+    "fechaDeteccion": "2026-12-09",
+    "estado": "ABIERTA",
+    "responsable": "Equipo de sistemas",
+    "activosIds": [
+      1
+    ]
+  },
+  {
+    "codigo": "VUL-LOTE-013",
+    "titulo": "Acceso remoto sin revisar",
+    "descripcion": "La configuracion del acceso remoto requiere revision",
+    "fechaDeteccion": "2026-12-09",
+    "estado": "ABIERTA",
+    "responsable": "Equipo de sistemas",
+    "activosIds": [
+      1
+    ]
+  },
+  {
+    "codigo": "VUL-LOTE-014",
+    "titulo": "Sesion sin caducidad",
+    "descripcion": "No se ha configurado un tiempo de expiracion adecuado",
+    "fechaDeteccion": "2026-12-09",
+    "estado": "ABIERTA",
+    "responsable": "Equipo de sistemas",
+    "activosIds": [
+      1
+    ]
+  },
+  {
+    "codigo": "VUL-LOTE-015",
+    "titulo": "Datos sin cifrar",
+    "descripcion": "Hay datos almacenados sin cifrado",
+    "fechaDeteccion": "2026-12-09",
+    "estado": "ABIERTA",
+    "responsable": "Equipo de sistemas",
+    "activosIds": [
+      1
+    ]
+  },
+  {
+    "codigo": "VUL-LOTE-016",
+    "titulo": "Configuracion por defecto",
+    "descripcion": "El servicio conserva parametros iniciales inseguros",
+    "fechaDeteccion": "2026-12-09",
+    "estado": "ABIERTA",
+    "responsable": "Equipo de sistemas",
+    "activosIds": [
+      1
+    ]
+  },
+  {
+    "codigo": "VUL-LOTE-017",
+    "titulo": "Monitorizacion insuficiente",
+    "descripcion": "Faltan alertas sobre eventos relevantes",
+    "fechaDeteccion": "2026-12-09",
+    "estado": "ABIERTA",
+    "responsable": "Equipo de sistemas",
+    "activosIds": [
+      1
+    ]
+  },
+  {
+    "codigo": "VUL-LOTE-018",
+    "titulo": "Control de acceso incorrecto",
+    "descripcion": "Se requiere revisar los permisos de acceso",
+    "fechaDeteccion": "2026-12-09",
+    "estado": "ABIERTA",
+    "responsable": "Equipo de sistemas",
+    "activosIds": [
+      1
+    ]
+  },
+  {
+    "codigo": "VUL-LOTE-019",
+    "titulo": "Validacion de entradas insuficiente",
+    "descripcion": "La aplicacion no valida correctamente ciertos datos",
+    "fechaDeteccion": "2026-12-09",
+    "estado": "ABIERTA",
+    "responsable": "Equipo de sistemas",
+    "activosIds": [
+      1
+    ]
+  },
+  {
+    "codigo": "VUL-IMPORT-001",
+    "titulo": "Inventario desactualizado",
+    "descripcion": "La informacion de software del activo necesita revision",
+    "fechaDeteccion": "2026-12-09",
+    "estado": "ABIERTA",
+    "responsable": "Equipo de sistemas",
+    "activosIds": [
+      1
+    ]
+  }
+]

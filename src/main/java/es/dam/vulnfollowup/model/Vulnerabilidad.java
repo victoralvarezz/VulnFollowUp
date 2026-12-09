@@ -1,6 +1,8 @@
 package es.dam.vulnfollowup.model;
 import jakarta.persistence.*;
 import java.sql.Date;
+import java.util.List;
+import java.util.ArrayList;
 @Entity
 @Table(name = "vulnerabilidades")
 public class Vulnerabilidad {
@@ -18,6 +20,23 @@ public class Vulnerabilidad {
 
     private String estado;
     private String responsable;
+
+    public List<Activo> getActivos() {
+        return activos;
+    }
+
+    public void setActivos(List<Activo> activos) {
+        this.activos = activos;
+    }
+
+    @ManyToMany
+
+    @JoinTable(
+            name = "vulnerabilidad_activo",
+            joinColumns = @JoinColumn(name = "vulnerabilidad_id"),
+            inverseJoinColumns = @JoinColumn(name = "activo_id")
+    )
+    private List<Activo> activos = new ArrayList<>();
 
     public Vulnerabilidad() {
     }
