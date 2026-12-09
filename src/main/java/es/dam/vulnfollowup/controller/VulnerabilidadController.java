@@ -20,4 +20,19 @@ public class VulnerabilidadController {
     public List<Vulnerabilidad> listar() {
         return vulnerabilidadService.listar();
     }
+    @PostMapping
+    public Vulnerabilidad crear(@RequestBody Vulnerabilidad vulnerabilidad) {
+        return vulnerabilidadService.crear(vulnerabilidad);
+    }
+
+    @PutMapping("/{id}")
+    public Vulnerabilidad actualizar(@PathVariable int id,
+                                     @RequestBody Vulnerabilidad vulnerabilidad) {
+        return vulnerabilidadService.actualizar(id, vulnerabilidad);
+    }
+
+    @DeleteMapping("/{id}")
+    public boolean eliminar(@PathVariable int id) {
+        return vulnerabilidadService.eliminar(id);
+    }
 }

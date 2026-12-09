@@ -20,4 +20,19 @@ public class ActivoController {
     public List<Activo> listar() {
         return activoService.listar();
     }
+    @PostMapping
+    public Activo crear(@RequestBody Activo activo) {
+        return activoService.crear(activo);
+    }
+
+    @PutMapping("/{id}")
+    public Activo actualizar(@PathVariable int id,
+                             @RequestBody Activo activo) {
+        return activoService.actualizar(id, activo);
+    }
+
+    @DeleteMapping("/{id}")
+    public boolean eliminar(@PathVariable int id) {
+        return activoService.eliminar(id);
+    }
 }

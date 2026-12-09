@@ -20,4 +20,17 @@ public class ProveedorController {
     public List<Proveedor> listar() {
         return proveedorService.listar();
     }
+    @PostMapping
+    public Proveedor crear(@RequestBody Proveedor proveedor) {
+        return proveedorService.crear(proveedor);
+    }
+    @PutMapping("/{id}")
+    public Proveedor actualizar(@PathVariable int id,
+                                @RequestBody Proveedor proveedor) {
+        return proveedorService.actualizar(id, proveedor);
+    }
+    @DeleteMapping("/{id}")
+    public boolean eliminar(@PathVariable int id) {
+        return proveedorService.eliminar(id);
+    }
 }
