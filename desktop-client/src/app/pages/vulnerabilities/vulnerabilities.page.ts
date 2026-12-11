@@ -83,8 +83,14 @@ addIcons({ add, close, filter, swapHorizontal });
               <tr class="edge-{{ v.severity }}">
                 <td><a [routerLink]="['/vulnerabilities', v.id]"><code>{{ v.cveId }}</code></a></td>
                 <td class="title">{{ v.title }}</td>
-                <td class="num"><strong>{{ v.score.toFixed(1) }}</strong></td>
-                <td><vf-severity [value]="v.severity" /></td>
+                <td class="num"><strong>{{ v.unrated ? '—' : v.score.toFixed(1) }}</strong></td>
+                <td>
+                  @if (v.unrated) {
+                    <span class="muted">Sin valoración</span>
+                  } @else {
+                    <vf-severity [value]="v.severity" />
+                  }
+                </td>
                 <td><vf-status [value]="v.status" /></td>
                 <td>{{ v.owner }}</td><td class="nowrap">{{ v.dueDate }}</td>
                 @if (auth.canWrite()) { <td class="act">

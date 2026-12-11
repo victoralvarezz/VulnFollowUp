@@ -23,15 +23,20 @@ import { SeverityBadge, StatusBadge } from '../../shared/ui';
       <div class="layout">
         <section class="card cvss" aria-labelledby="c-t">
           <h2 id="c-t">Valoración CVSS Base</h2>
-          <div class="score edge-{{ v.severity }}">
-            <span class="num"><span class="sr-only">Puntuación </span>{{ v.score.toFixed(1) }}<span class="sr-only"> sobre 10</span></span>
-            <div><vf-severity [value]="v.severity" /><p>{{ reading() }}</p></div>
-          </div>
-          <div class="meter" role="img" [attr.aria-label]="'Puntuación ' + v.score.toFixed(1) + ' de 10'"><span [style.width.%]="v.score * 10"></span></div>
-          <dl>
-            <dt>Versión</dt><dd>CVSS v{{ v.cvssVersion }}</dd>
-            <dt>Vector</dt><dd><code class="vec">{{ v.vector }}</code></dd>
-          </dl>
+          @if (v.unrated) {
+            <p><strong>Sin valoración</strong></p>
+            <p class="muted">Pendiente de valoración CVSS. Todavía no se ha determinado su severidad.</p>
+          } @else {
+            <div class="score edge-{{ v.severity }}">
+              <span class="num"><span class="sr-only">Puntuación </span>{{ v.score.toFixed(1) }}<span class="sr-only"> sobre 10</span></span>
+              <div><vf-severity [value]="v.severity" /><p>{{ reading() }}</p></div>
+            </div>
+            <div class="meter" role="img" [attr.aria-label]="'Puntuación ' + v.score.toFixed(1) + ' de 10'"><span [style.width.%]="v.score * 10"></span></div>
+            <dl>
+              <dt>Versión</dt><dd>CVSS v{{ v.cvssVersion }}</dd>
+              <dt>Vector</dt><dd><code class="vec">{{ v.vector }}</code></dd>
+            </dl>
+          }
         </section>
 
         <section class="card" aria-labelledby="g-t">

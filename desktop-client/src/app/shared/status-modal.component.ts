@@ -5,6 +5,7 @@ import { ApiService } from '../core/api.service';
 import { STATUS_LABEL, TRANSITIONS } from '../core/labels';
 import { VulnStatus, Vulnerability } from '../core/models';
 import { FieldError, SeverityBadge } from './ui';
+import { environment } from '../../environments/environment';
 
 /** Modal de cambio de estado con evidencia (CU4). Solo ofrece las transiciones válidas del ciclo de remediación. */
 @Component({
@@ -72,7 +73,10 @@ export class StatusModalComponent {
   form = this.fb.group({
     status: this.fb.control<VulnStatus | null>(null, Validators.required),
     evidence: this.fb.nonNullable.control('', Validators.maxLength(500)),
-    owner: this.fb.nonNullable.control('', [Validators.required, Validators.pattern(/^[a-z0-9._-]{3,40}$/)]),
+    owner: this.fb.nonNullable.control(
+      { value: '', disabled: !environment.useMock },
+      Validators.required
+    ),
   });
   needsEvidence = signal(false);
 
@@ -95,7 +99,11 @@ export class StatusModalComponent {
     if (this.form.invalid) { this.form.markAllAsTouched(); return; }
     const { status, evidence, owner } = this.form.getRawValue();
     this.saving.set(true); this.error.set('');
-    this.api.changeStatus(v.id, { status: status!, evidence: evidence.trim(), owner }).subscribe({
+    this.api.changeStatus(v.id, {
+      status: status!,
+      evidence: evidence.trim(),
+      owner
+    }, v.version).subscribe({
       next: updated => { this.saving.set(false); this.changed.emit(updated); },
       error: e => { this.saving.set(false); this.error.set(e?.error?.message ?? 'No se pudo cambiar el estado.'); },
     });

@@ -1,32 +1,35 @@
 package es.dam.vulnfollowup.config;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-
-import java.util.UUID;
+import java.util.Scanner;
 
 public class GenerarUsuariosPrueba {
 
     public static void main(String[] args) {
 
-        generarUsuario("admin", "ADMIN");
-        generarUsuario("analyst", "ANALYST");
-        generarUsuario("viewer", "VIEWER");
+        Scanner scanner = new Scanner(System.in);
+
+        generarUsuario("admin", "ADMIN", scanner);
+        generarUsuario("analyst", "ANALYST", scanner);
+        generarUsuario("viewer", "VIEWER", scanner);
+
+        scanner.close();
     }
 
-    private static void generarUsuario(String username, String rol) {
+    private static void generarUsuario(String username,
+                                       String rol,
+                                       Scanner scanner) {
 
-        String password = UUID.randomUUID().toString();
+        System.out.println("Contraseña para " + username + ":");
+        String password = scanner.nextLine();
 
         BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-
         String hash = encoder.encode(password);
 
-        System.out.println("Usuario: " + username);
-        System.out.println("Password: " + password);
-
         System.out.println(
-                "UPDATE usuarios SET password_hash = '" + hash
-                        + "' WHERE username = '" + username + "';"
+                "INSERT INTO usuarios (username, password_hash, rol) VALUES ('"
+                        + username + "', '" + hash + "', '" + rol + "') "
+                        + "ON DUPLICATE KEY UPDATE password_hash = VALUES(password_hash);"
         );
     }
 }
