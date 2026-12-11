@@ -1,5 +1,7 @@
 package es.dam.vulnfollowup.dto;
 
+import es.dam.vulnfollowup.model.ValoracionCVSS;
+import java.time.LocalDate;
 import java.util.List;
 
 public class VulnerabilidadDTO {
@@ -8,6 +10,33 @@ public class VulnerabilidadDTO {
     private String titulo;
     private String descripcion;
     private String fechaDeteccion;
+    private LocalDate fechaObjetivo;
+    private String referencias;
+    private ValoracionCVSS valoracion;
+
+    public LocalDate getFechaObjetivo() {
+        return fechaObjetivo;
+    }
+
+    public void setFechaObjetivo(LocalDate fechaObjetivo) {
+        this.fechaObjetivo = fechaObjetivo;
+    }
+
+    public String getReferencias() {
+        return referencias;
+    }
+
+    public void setReferencias(String referencias) {
+        this.referencias = referencias;
+    }
+
+    public ValoracionCVSS getValoracion() {
+        return valoracion;
+    }
+
+    public void setValoracion(ValoracionCVSS valoracion) {
+        this.valoracion = valoracion;
+    }
 
     public String getEstado() {
         return estado;

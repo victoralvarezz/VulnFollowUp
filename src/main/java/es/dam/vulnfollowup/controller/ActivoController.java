@@ -17,8 +17,8 @@ public class ActivoController {
     }
 
     @GetMapping
-    public List<Activo> listar() {
-        return activoService.listar();
+    public List<Activo> listar(@RequestParam(required = false) Integer proveedorId) {
+        return proveedorId == null ? activoService.listar() : activoService.listarPorProveedor(proveedorId);
     }
     @PostMapping
     public Activo crear(@RequestBody Activo activo) {

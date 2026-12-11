@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "nombre": "Servidor de aplicaciones",
+    "tipo": "SERVIDOR",
+    "responsable": "Equipo de sistemas",
+    "entorno": "PRODUCCION",
+    "estado": "ACTIVO",
+    "proveedorNombre": "HostingSur"
+  },
+  {
+    "id": 2,
+    "nombre": "API de pagos",
+    "tipo": "API",
+    "responsable": "Equipo de aplicaciones",
+    "entorno": "PRUEBAS",
+    "estado": "ACTIVO",
+    "proveedorNombre": "RedPruebas"
+  },
+  {
+    "id": 3,
+    "nombre": "Base de datos de inventario",
+    "tipo": "BASE_DE_DATOS",
+    "responsable": "Equipo de sistemas",
+    "entorno": "PRUEBAS",
+    "estado": "ACTIVO",
+    "proveedorNombre": "HostingSur"
+  }
+]

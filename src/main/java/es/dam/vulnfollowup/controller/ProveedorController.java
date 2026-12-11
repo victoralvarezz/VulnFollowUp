@@ -2,6 +2,7 @@ package es.dam.vulnfollowup.controller;
 
 import es.dam.vulnfollowup.model.Proveedor;
 import es.dam.vulnfollowup.service.ProveedorService;
+import es.dam.vulnfollowup.service.ConsultaResumenService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -11,14 +12,21 @@ import java.util.List;
 public class ProveedorController {
 
     private final ProveedorService proveedorService;
+    private final ConsultaResumenService resumenes;
 
-    public ProveedorController(ProveedorService proveedorService) {
+    public ProveedorController(ProveedorService proveedorService, ConsultaResumenService resumenes) {
         this.proveedorService = proveedorService;
+        this.resumenes = resumenes;
     }
 
     @GetMapping
     public List<Proveedor> listar() {
         return proveedorService.listar();
+    }
+
+    @GetMapping("/{id}/informe")
+    public ConsultaResumenService.InformeProveedor informe(@PathVariable int id) {
+        return resumenes.proveedor(id);
     }
     @PostMapping
     public Proveedor crear(@RequestBody Proveedor proveedor) {

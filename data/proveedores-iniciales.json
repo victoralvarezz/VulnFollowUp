@@ -1,0 +1,20 @@
+[
+  {
+    "id": 0,
+    "nombre": "HostingSur",
+    "servicio": "Alojamiento de servidores",
+    "criticidad": "ALTA",
+    "contrato": "CONTRATO-DEMO-001",
+    "fechaRevision": "2027-03-01",
+    "contacto": "soporte@example.invalid"
+  },
+  {
+    "id": 0,
+    "nombre": "RedPruebas",
+    "servicio": "Comunicaciones",
+    "criticidad": "MEDIA",
+    "contrato": "CONTRATO-DEMO-002",
+    "fechaRevision": "2027-04-15",
+    "contacto": "red@example.invalid"
+  }
+]

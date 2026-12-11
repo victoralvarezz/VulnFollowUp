@@ -1,6 +1,12 @@
 target/
 .idea/
 .env
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.pem
 *.local.properties
 *.class
 !.mvn/wrapper/maven-wrapper.jar

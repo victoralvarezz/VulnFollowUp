@@ -24,7 +24,15 @@ public class ActivoService {
         return activoRepository.findAll();
     }
 
+    public List<Activo> listarPorProveedor(int proveedorId) {
+        if (proveedorId < 1) {
+            throw new IllegalArgumentException("Identificador de proveedor incorrecto");
+        }
+        return activoRepository.findByProveedorId(proveedorId);
+    }
+
     public Activo crear(Activo activo) {
+        validar(activo);
         comprobarProveedor(activo);
         activo.setId(0);
         return activoRepository.save(activo);
@@ -32,6 +40,7 @@ public class ActivoService {
 
     public Activo actualizar(int id, Activo activo) {
         if (activoRepository.existsById(id)) {
+            validar(activo);
             comprobarProveedor(activo);
             activo.setId(id);
             return activoRepository.save(activo);
@@ -45,6 +54,18 @@ public class ActivoService {
             return true;
         }
         return false;
+    }
+
+    private void validar(Activo activo) {
+        if (textoIncorrecto(activo.getNombre(), 100) || textoIncorrecto(activo.getTipo(), 50)
+                || textoIncorrecto(activo.getResponsable(), 100) || textoIncorrecto(activo.getEntorno(), 50)
+                || textoIncorrecto(activo.getEstado(), 30)) {
+            throw new IllegalArgumentException("Completa los campos del activo y revisa sus longitudes");
+        }
+    }
+
+    private boolean textoIncorrecto(String texto, int maximo) {
+        return texto == null || texto.isBlank() || texto.length() > maximo;
     }
 
     private void comprobarProveedor(Activo activo) {

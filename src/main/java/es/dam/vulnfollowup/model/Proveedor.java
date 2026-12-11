@@ -1,6 +1,7 @@
 package es.dam.vulnfollowup.model;
 
 import jakarta.persistence.*;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "proveedores")
@@ -13,6 +14,9 @@ public class Proveedor {
     private String nombre;
     private String servicio;
     private String criticidad;
+    private String contrato;
+    private LocalDate fechaRevision;
+    private String contacto;
 
     public Proveedor() {
     }
@@ -54,5 +58,29 @@ public class Proveedor {
 
     public void setCriticidad(String criticidad) {
         this.criticidad = criticidad;
+    }
+
+    public String getContrato() {
+        return contrato;
+    }
+
+    public void setContrato(String contrato) {
+        this.contrato = contrato;
+    }
+
+    public LocalDate getFechaRevision() {
+        return fechaRevision;
+    }
+
+    public void setFechaRevision(LocalDate fechaRevision) {
+        this.fechaRevision = fechaRevision;
+    }
+
+    public String getContacto() {
+        return contacto;
+    }
+
+    public void setContacto(String contacto) {
+        this.contacto = contacto;
     }
 }

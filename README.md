@@ -1,83 +1,26 @@
 # VulnFollowUp
 
-Intermodular project for the second year of DAM.
-The application manages vulnerabilities, assets and providers.
+VulnFollowUp is a second-year DAM project. Its REST API tracks vulnerabilities, affected assets, providers, and CVSS ratings.
 
-## Technologies
+## What the API does
 
-- Java
-- Maven
-- JDBC
-- MariaDB with XAMPP
+- Lists, adds, updates, and deletes providers, assets, vulnerabilities, and CVSS ratings.
+- Links vulnerabilities to assets and stores CVSS 3.1 or 4.0 ratings.
+- Combines vulnerability filters and detects concurrent edits.
+- Tracks remediation history and returns dashboard and provider summaries.
+- Imports a JSON list of vulnerabilities in one database transaction.
+- Uses database accounts with the `ADMIN`, `ANALYST`, and `VIEWER` roles. Clients can use HTTP Basic or a session.
+- Generates a CSV summary in the background.
 
-## Project structure
+The REST API uses Spring Boot, Spring Data JPA, and MariaDB. The original JDBC examples are in `src/main/java`.
 
-- ConexionBD.java: database connection.
-- Proveedor.java: provider model.
-- Vulnerabilidad.java: vulnerability model.
-- ProveedorDAO.java: provider CRUD operations.
-- VulnerabilidadDAO.java: vulnerability CRUD operations.
-- PruebaConexion.java: JDBC connection and CRUD tests.
-- sql/schema.sql: database structure.
-- sql/data.sql: initial test data.
-- sql/consultas.sql: database queries.
+## Run on a test database
 
-## Database
+1. Use the versions in `pom.xml`. The current file specifies Java 27 and Spring Boot 4.1.2.
+2. Set up a fresh, isolated MariaDB instance. Review the database names in `sql/schema.sql` and `sql/data.sql`. Both scripts select `vulnfollowup`, while the application defaults to `vulnfollowup_pruebas`.
+3. For a fresh database, run `sql/schema.sql` and then `sql/data.sql` once. For an existing schema, apply the version migration if needed and then `sql/migracion-entrega-backend.sql` once.
+4. Set `SPRING_DATASOURCE_URL` and `SPRING_DATASOURCE_USERNAME` for that instance. Set `VULNFOLLOWUP_DB_PASSWORD` in your environment if your database account requires it.
+5. Set `VULNFOLLOWUP_SSL_KEYSTORE` to the file URI of your external PKCS12 keystore and set `SSL_KEYSTORE_PASSWORD` in your environment. Open the Maven project and run `VulnFollowUpApplication`. The default URL is `https://localhost:8443`. Trust the public development certificate in your client.
+6. Use a test API account set up outside Git. The SQL scripts create the account table without adding users. Write requests also require a CSRF token from `GET /api/auth/csrf` and its matching cookie.
 
-The database is called vulnfollowup and contains five tables:
-
-- proveedores
-- activos
-- vulnerabilidades
-- vulnerabilidad_activo
-- valoraciones_cvss
-
-The tables are connected using foreign keys.
-CVSS scores must be between 0 and 10.
-
-## Current functionality
-
-- JDBC database connection.
-- List and search providers.
-- Create, update and delete providers.
-- List and search vulnerabilities.
-- Create, update and delete vulnerabilities.
-- Relationships between assets and vulnerabilities.
-- Storage of CVSS scores.
-
-## Installation
-
-1. Open the Maven project in IntelliJ IDEA.
-2. Start the database service in XAMPP on port 3306.
-3. Run schema.sql to create the database.
-4. Run data.sql once on an empty database.
-5. Configure the VULNFOLLOWUP_DB_PASSWORD environment
-   variable if the local root user has a password.
-6. Run PruebaConexion.java using local test data.
-
-The password is not stored in the Java source code.
-
-## Tests
-
-- JDBC connection: OK.
-- Provider CRUD: OK.
-- Vulnerability CRUD: OK.
-- Creation of the five tables: OK.
-- Initial data insertion: OK.
-- Database installation from scratch: OK.
-
-The SQL scripts were tested in a separate database
-called vulnfollowup_pruebas.
-
-## Pending tasks
-
-- Check database recovery configuration.
-- Verify Maven compilation and Java version.
-- JPA and Hibernate.
-- Spring Boot and REST API.
-- JSON import and transactions.
-- HTTPS and security roles.
-- Concurrency.
-- Postman tests.
-- Frontend integration.
-- Final documentation.
+The [technical notes](docs/tecnica.md) cover the routes, diagrams, and import procedure. The [integration guide](docs/integracion-alvaro.md) includes JSON examples, authentication, and the version field required for edits.

@@ -1,6 +1,7 @@
 package es.dam.vulnfollowup.model;
 import jakarta.persistence.*;
 import java.sql.Date;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.ArrayList;
 @Entity
@@ -20,6 +21,19 @@ public class Vulnerabilidad {
 
     private String estado;
     private String responsable;
+    private LocalDate fechaObjetivo;
+    private String referencias;
+
+    @Version
+    private Long version;
+
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
+    }
 
     public List<Activo> getActivos() {
         return activos;
@@ -106,5 +120,21 @@ public class Vulnerabilidad {
 
     public void setResponsable(String responsable) {
         this.responsable = responsable;
+    }
+
+    public LocalDate getFechaObjetivo() {
+        return fechaObjetivo;
+    }
+
+    public void setFechaObjetivo(LocalDate fechaObjetivo) {
+        this.fechaObjetivo = fechaObjetivo;
+    }
+
+    public String getReferencias() {
+        return referencias;
+    }
+
+    public void setReferencias(String referencias) {
+        this.referencias = referencias;
     }
 }

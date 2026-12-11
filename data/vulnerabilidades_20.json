@@ -8,7 +8,15 @@
     "responsable": "Equipo de sistemas",
     "activosIds": [
       1
-    ]
+    ],
+    "valoracion": {
+      "id": 0,
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "puntuacion": 7.5,
+      "severidad": "ALTA",
+      "fechaValoracion": "2026-12-09"
+    }
   },
   {
     "codigo": "VUL-LOTE-002",
@@ -19,7 +27,15 @@
     "responsable": "Equipo de sistemas",
     "activosIds": [
       1
-    ]
+    ],
+    "valoracion": {
+      "id": 0,
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "puntuacion": 7.5,
+      "severidad": "ALTA",
+      "fechaValoracion": "2026-12-09"
+    }
   },
   {
     "codigo": "VUL-LOTE-003",
@@ -30,7 +46,15 @@
     "responsable": "Equipo de sistemas",
     "activosIds": [
       1
-    ]
+    ],
+    "valoracion": {
+      "id": 0,
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "puntuacion": 7.5,
+      "severidad": "ALTA",
+      "fechaValoracion": "2026-12-09"
+    }
   },
   {
     "codigo": "VUL-LOTE-004",
@@ -41,7 +65,15 @@
     "responsable": "Equipo de sistemas",
     "activosIds": [
       1
-    ]
+    ],
+    "valoracion": {
+      "id": 0,
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "puntuacion": 9.8,
+      "severidad": "CRITICA",
+      "fechaValoracion": "2026-12-09"
+    }
   },
   {
     "codigo": "VUL-LOTE-005",
@@ -52,7 +84,15 @@
     "responsable": "Equipo de sistemas",
     "activosIds": [
       1
-    ]
+    ],
+    "valoracion": {
+      "id": 0,
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "puntuacion": 7.5,
+      "severidad": "ALTA",
+      "fechaValoracion": "2026-12-09"
+    }
   },
   {
     "codigo": "VUL-LOTE-006",
@@ -63,7 +103,15 @@
     "responsable": "Equipo de sistemas",
     "activosIds": [
       1
-    ]
+    ],
+    "valoracion": {
+      "id": 0,
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "puntuacion": 7.5,
+      "severidad": "ALTA",
+      "fechaValoracion": "2026-12-09"
+    }
   },
   {
     "codigo": "VUL-LOTE-007",
@@ -74,7 +122,15 @@
     "responsable": "Equipo de sistemas",
     "activosIds": [
       1
-    ]
+    ],
+    "valoracion": {
+      "id": 0,
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "puntuacion": 7.5,
+      "severidad": "ALTA",
+      "fechaValoracion": "2026-12-09"
+    }
   },
   {
     "codigo": "VUL-LOTE-008",
@@ -85,7 +141,15 @@
     "responsable": "Equipo de sistemas",
     "activosIds": [
       1
-    ]
+    ],
+    "valoracion": {
+      "id": 0,
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "puntuacion": 9.8,
+      "severidad": "CRITICA",
+      "fechaValoracion": "2026-12-09"
+    }
   },
   {
     "codigo": "VUL-LOTE-009",
@@ -96,7 +160,15 @@
     "responsable": "Equipo de sistemas",
     "activosIds": [
       1
-    ]
+    ],
+    "valoracion": {
+      "id": 0,
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "puntuacion": 7.5,
+      "severidad": "ALTA",
+      "fechaValoracion": "2026-12-09"
+    }
   },
   {
     "codigo": "VUL-LOTE-010",
@@ -107,7 +179,15 @@
     "responsable": "Equipo de sistemas",
     "activosIds": [
       1
-    ]
+    ],
+    "valoracion": {
+      "id": 0,
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "puntuacion": 7.5,
+      "severidad": "ALTA",
+      "fechaValoracion": "2026-12-09"
+    }
   },
   {
     "codigo": "VUL-LOTE-011",
@@ -118,7 +198,15 @@
     "responsable": "Equipo de sistemas",
     "activosIds": [
       1
-    ]
+    ],
+    "valoracion": {
+      "id": 0,
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "puntuacion": 7.5,
+      "severidad": "ALTA",
+      "fechaValoracion": "2026-12-09"
+    }
   },
   {
     "codigo": "VUL-LOTE-012",
@@ -129,7 +217,15 @@
     "responsable": "Equipo de sistemas",
     "activosIds": [
       1
-    ]
+    ],
+    "valoracion": {
+      "id": 0,
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "puntuacion": 9.8,
+      "severidad": "CRITICA",
+      "fechaValoracion": "2026-12-09"
+    }
   },
   {
     "codigo": "VUL-LOTE-013",
@@ -140,7 +236,15 @@
     "responsable": "Equipo de sistemas",
     "activosIds": [
       1
-    ]
+    ],
+    "valoracion": {
+      "id": 0,
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "puntuacion": 7.5,
+      "severidad": "ALTA",
+      "fechaValoracion": "2026-12-09"
+    }
   },
   {
     "codigo": "VUL-LOTE-014",
@@ -151,7 +255,15 @@
     "responsable": "Equipo de sistemas",
     "activosIds": [
       1
-    ]
+    ],
+    "valoracion": {
+      "id": 0,
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "puntuacion": 7.5,
+      "severidad": "ALTA",
+      "fechaValoracion": "2026-12-09"
+    }
   },
   {
     "codigo": "VUL-LOTE-015",
@@ -162,7 +274,15 @@
     "responsable": "Equipo de sistemas",
     "activosIds": [
       1
-    ]
+    ],
+    "valoracion": {
+      "id": 0,
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "puntuacion": 7.5,
+      "severidad": "ALTA",
+      "fechaValoracion": "2026-12-09"
+    }
   },
   {
     "codigo": "VUL-LOTE-016",
@@ -173,7 +293,15 @@
     "responsable": "Equipo de sistemas",
     "activosIds": [
       1
-    ]
+    ],
+    "valoracion": {
+      "id": 0,
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "puntuacion": 9.8,
+      "severidad": "CRITICA",
+      "fechaValoracion": "2026-12-09"
+    }
   },
   {
     "codigo": "VUL-LOTE-017",
@@ -184,7 +312,15 @@
     "responsable": "Equipo de sistemas",
     "activosIds": [
       1
-    ]
+    ],
+    "valoracion": {
+      "id": 0,
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "puntuacion": 7.5,
+      "severidad": "ALTA",
+      "fechaValoracion": "2026-12-09"
+    }
   },
   {
     "codigo": "VUL-LOTE-018",
@@ -195,7 +331,15 @@
     "responsable": "Equipo de sistemas",
     "activosIds": [
       1
-    ]
+    ],
+    "valoracion": {
+      "id": 0,
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "puntuacion": 7.5,
+      "severidad": "ALTA",
+      "fechaValoracion": "2026-12-09"
+    }
   },
   {
     "codigo": "VUL-LOTE-019",
@@ -206,7 +350,15 @@
     "responsable": "Equipo de sistemas",
     "activosIds": [
       1
-    ]
+    ],
+    "valoracion": {
+      "id": 0,
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "puntuacion": 7.5,
+      "severidad": "ALTA",
+      "fechaValoracion": "2026-12-09"
+    }
   },
   {
     "codigo": "VUL-LOTE-020",
@@ -217,6 +369,14 @@
     "responsable": "Equipo de sistemas",
     "activosIds": [
       1
-    ]
+    ],
+    "valoracion": {
+      "id": 0,
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "puntuacion": 9.8,
+      "severidad": "CRITICA",
+      "fechaValoracion": "2026-12-09"
+    }
   }
 ]

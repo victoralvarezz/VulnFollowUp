@@ -10,6 +10,9 @@ CREATE TABLE IF NOT EXISTS proveedores (
     nombre VARCHAR(100) NOT NULL,
     servicio VARCHAR(100) NOT NULL,
     criticidad VARCHAR(20) NOT NULL,
+    contrato VARCHAR(150) DEFAULT NULL,
+    fecha_revision DATE DEFAULT NULL,
+    contacto VARCHAR(150) DEFAULT NULL,
     PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -34,6 +37,9 @@ CREATE TABLE IF NOT EXISTS vulnerabilidades (
     fecha_deteccion DATE NOT NULL,
     estado VARCHAR(30) NOT NULL,
     responsable VARCHAR(100) DEFAULT NULL,
+    fecha_objetivo DATE DEFAULT NULL,
+    referencias VARCHAR(500) DEFAULT NULL,
+    version BIGINT NOT NULL DEFAULT 0,
     PRIMARY KEY (id),
     UNIQUE KEY codigo (codigo)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -60,3 +66,25 @@ CREATE TABLE IF NOT EXISTS valoraciones_cvss (
     CHECK (version IN ('3.1', '4.0')),
     CHECK (puntuacion BETWEEN 0 AND 10)
     );
+
+CREATE TABLE IF NOT EXISTS usuarios (
+    id INT NOT NULL AUTO_INCREMENT,
+    username VARCHAR(255) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    rol VARCHAR(20) NOT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY username (username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS remediaciones (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    vulnerabilidad_id INT NOT NULL,
+    usuario VARCHAR(255) NOT NULL,
+    fecha DATETIME(6) NOT NULL,
+    estado_anterior VARCHAR(30) DEFAULT NULL,
+    estado_nuevo VARCHAR(30) DEFAULT NULL,
+    comentario VARCHAR(500) DEFAULT NULL,
+    evidencia VARCHAR(500) DEFAULT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY (vulnerabilidad_id) REFERENCES vulnerabilidades(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
