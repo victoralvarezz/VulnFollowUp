@@ -1,0 +1,47 @@
+# Plantilla de Nginx (la imagen sustituye ${BACKEND_URL} al arrancar). Escucha en 8080 (usuario sin privilegios).
+gzip on;
+gzip_comp_level 6;
+gzip_min_length 512;
+gzip_vary on;
+gzip_proxied any;
+gzip_types text/plain text/css application/javascript text/javascript application/json image/svg+xml;
+
+server {
+    listen 8080;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+    server_tokens off;
+
+    # Cabeceras de seguridad (el propio cliente es una herramienta de seguridad: se predica con el ejemplo)
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" always;
+
+    location = /healthz { access_log off; add_header Content-Type text/plain; return 200 "ok\n"; }
+
+    # API: el cliente solo habla con este origen; Nginx reenvía al backend (sin CORS, sin exponer su dirección)
+    location /api/ {
+        proxy_pass ${BACKEND_URL};
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 30s;
+    }
+
+    # Ficheros con hash en el nombre: caché de un año (menos peticiones y menos datos en visitas repetidas)
+    location ~* \.(?:js|css|woff2?|svg)$ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header X-Content-Type-Options "nosniff" always;
+        try_files $uri =404;
+    }
+
+    # Datos de demostración y página de entrada: siempre revalidar
+    location = /index.html { add_header Cache-Control "no-cache"; }
+    location /mock/ { add_header Cache-Control "no-cache"; }
+
+    # Rutas de la SPA (Angular Router)
+    location / { try_files $uri $uri/ /index.html; add_header Cache-Control "no-cache"; }
+}

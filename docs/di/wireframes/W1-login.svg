@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1366" height="1004" viewBox="0 0 1366 1004" font-family="Atkinson Hyperlegible, Arial, sans-serif"><title>W1 · Inicio de sesión</title><rect width="1366" height="1004" fill="#fff"/><rect width="1366" height="860" fill="#F4F6F9"/><rect x="0" y="0" width="683" height="860" rx="0" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="1.2"/>
+<text x="80" y="330" font-size="40" font-weight="700" fill="#fff" text-anchor="start">VulnFollowUp</text>
+<text x="80" y="372" font-size="20" font-weight="400" fill="#DCE6F2" text-anchor="start">Qué se sabe, quién lo corrige y qué</text>
+<text x="80" y="398" font-size="20" font-weight="400" fill="#DCE6F2" text-anchor="start">evidencias hay. Todo en un único lugar.</text>
+<rect x="80" y="240" width="56" height="56" rx="14" fill="#0A6A78" stroke="#0A6A78" stroke-width="1.2"/>
+<text x="80" y="640" font-size="13" font-weight="400" fill="#B8C6D8" text-anchor="start">Herramienta defensiva. Solo datos sintéticos.</text>
+<text x="780" y="270" font-size="22" font-weight="700" fill="#0F1B2D" text-anchor="start">Iniciar sesión</text>
+<text x="780" y="304" font-size="12" font-weight="700" fill="#475467" text-anchor="start">Usuario</text>
+<rect x="780" y="310" width="460" height="44" rx="6" fill="#FFFFFF" stroke="#6B7A8D" stroke-width="1.2"/>
+<text x="780" y="394" font-size="12" font-weight="700" fill="#475467" text-anchor="start">Contraseña</text>
+<rect x="780" y="400" width="460" height="44" rx="6" fill="#FFFFFF" stroke="#6B7A8D" stroke-width="1.2"/>
+<text x="792" y="428" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="start">••••••••</text>
+<text x="1196" y="428" font-size="16" font-weight="400" fill="#0F1B2D" text-anchor="start">👁</text>
+<rect x="780" y="490" width="460" height="44" rx="6" fill="#0A6A78" stroke="#0A6A78" stroke-width="2"/>
+<text x="1010.0" y="517.0" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Entrar</text>
+<text x="780" y="580" font-size="14" font-weight="700" fill="#0F1B2D" text-anchor="start">▸ Cuentas de demostración</text>
+<circle cx="770" cy="262" r="11" fill="#B54708"/><text x="770" y="266" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<circle cx="770" cy="318" r="11" fill="#B54708"/><text x="770" y="322" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<circle cx="1262" cy="428" r="11" fill="#B54708"/><text x="1262" y="432" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<circle cx="770" cy="512" r="11" fill="#B54708"/><text x="770" y="516" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text><text x="20" y="878" font-size="13" font-weight="700" fill="#475467">Anotaciones de accesibilidad y diseño</text><circle cx="26" cy="900" r="10" fill="#B54708"/><text x="26" y="904" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">1</text><text x="46" y="904" font-size="13" fill="#0F1B2D">Un solo h1 por pantalla («VulnFollowUp»); el formulario tiene su propio h2.</text><circle cx="26" cy="926" r="10" fill="#B54708"/><text x="26" y="930" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">2</text><text x="46" y="930" font-size="13" fill="#0F1B2D">Etiquetas visibles y asociadas (no solo placeholder). autocomplete=username / current-password (WCAG 1.3.5).</text><circle cx="26" cy="952" r="10" fill="#B54708"/><text x="26" y="956" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">3</text><text x="46" y="956" font-size="13" fill="#0F1B2D">Botón «mostrar contraseña» con aria-pressed y nombre accesible; objetivo táctil ≥ 44×44 px.</text><circle cx="26" cy="978" r="10" fill="#B54708"/><text x="26" y="982" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">4</text><text x="46" y="982" font-size="13" fill="#0F1B2D">Errores con role=alert, texto + icono, junto al campo; nunca solo color (WCAG 3.3.1, 1.4.1).</text></svg>

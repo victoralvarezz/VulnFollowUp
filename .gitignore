@@ -47,3 +47,11 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+# Frontend and Android
+node_modules/
+dist/
+.angular/
+.gradle/
+local.properties
+*.log

@@ -1,0 +1,6 @@
+{
+  "buildCommand": "npx ng build --configuration=demo",
+  "outputDirectory": "dist/desktop-client/browser",
+  "installCommand": "npm install",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

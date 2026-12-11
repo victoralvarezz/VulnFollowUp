@@ -24,3 +24,20 @@ The REST API uses Spring Boot, Spring Data JPA, and MariaDB. The original JDBC e
 6. Use a test API account set up outside Git. The SQL scripts create the account table without adding users. Write requests also require a CSRF token from `GET /api/auth/csrf` and its matching cookie.
 
 The [technical notes](docs/tecnica.md) cover the routes, diagrams, and import procedure. The [integration guide](docs/integracion-alvaro.md) includes JSON examples, authentication, and the version field required for edits.
+
+## Client applications and documentation
+
+- [Web client](desktop-client/README.md)
+- [Android application](android-app/README.md)
+- [UI/UX wireframes](docs/di/wireframes/)
+- [Style guide](docs/di/guia-de-estilo/)
+- [Screenshots](docs/di/capturas/)
+- [Sustainability](docs/sostenibilidad/)
+- [IPE II](docs/ipe/)
+
+## Current limitations
+
+- Web client integration with the real API must be verified.
+- Android Gradle build is pending.
+- Docker deployment is pending testing.
+- Figma publication is pending verification.
