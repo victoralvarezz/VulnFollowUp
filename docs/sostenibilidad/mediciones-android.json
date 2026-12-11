@@ -1,0 +1,10 @@
+{
+  "base": {
+    "requests": 23,
+    "items": 241
+  },
+  "cached": {
+    "requests": 8,
+    "items": 90
+  }
+}

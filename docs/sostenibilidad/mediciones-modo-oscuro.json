@@ -1,0 +1,28 @@
+{
+  "01-login": {
+    "claro": 0.4422,
+    "oscuro": 0.0194,
+    "reduccionPct": 95.6
+  },
+  "03-panel": {
+    "claro": 0.7157,
+    "oscuro": 0.0479,
+    "reduccionPct": 93.3
+  },
+  "04-activos": {
+    "claro": 0.7383,
+    "oscuro": 0.0239,
+    "reduccionPct": 96.8
+  },
+  "06-vulnerabilidades": {
+    "claro": 0.7481,
+    "oscuro": 0.026,
+    "reduccionPct": 96.5
+  },
+  "10-proveedores": {
+    "claro": 0.7424,
+    "oscuro": 0.0174,
+    "reduccionPct": 97.7
+  },
+  "mediaReduccionPct": 96.0
+}

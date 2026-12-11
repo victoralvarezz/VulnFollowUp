@@ -1,0 +1,583 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "password": "Admin#2026",
+      "role": "ADMIN",
+      "name": "Administración"
+    },
+    {
+      "username": "analyst",
+      "password": "Analyst#2026",
+      "role": "ANALYST",
+      "name": "Analista de seguridad"
+    },
+    {
+      "username": "viewer",
+      "password": "Viewer#2026",
+      "role": "VIEWER",
+      "name": "Cliente (solo lectura)"
+    }
+  ],
+  "assets": [
+    {
+      "id": 1,
+      "name": "API de pagos",
+      "type": "API",
+      "owner": "ana.ruiz",
+      "environment": "PRODUCTION",
+      "status": "ACTIVE",
+      "providerId": 1
+    },
+    {
+      "id": 2,
+      "name": "Servidor de aplicaciones",
+      "type": "SERVER",
+      "owner": "luis.vega",
+      "environment": "PRODUCTION",
+      "status": "ACTIVE",
+      "providerId": 1
+    },
+    {
+      "id": 3,
+      "name": "Base de datos de clientes",
+      "type": "DATABASE",
+      "owner": "marta.lopez",
+      "environment": "PRODUCTION",
+      "status": "ACTIVE",
+      "providerId": 2
+    },
+    {
+      "id": 4,
+      "name": "Portal web de clientes",
+      "type": "WEB_APP",
+      "owner": "luis.vega",
+      "environment": "PRODUCTION",
+      "status": "ACTIVE",
+      "providerId": 1
+    },
+    {
+      "id": 5,
+      "name": "Cola de mensajes interna",
+      "type": "MIDDLEWARE",
+      "owner": "marta.lopez",
+      "environment": "STAGING",
+      "status": "ACTIVE",
+      "providerId": 3
+    },
+    {
+      "id": 6,
+      "name": "Terminal de oficina",
+      "type": "ENDPOINT",
+      "owner": "ana.ruiz",
+      "environment": "DEVELOPMENT",
+      "status": "INACTIVE",
+      "providerId": null
+    }
+  ],
+  "providers": [
+    {
+      "id": 1,
+      "name": "HostingSur S.L.",
+      "service": "Alojamiento cloud y red",
+      "criticality": "HIGH",
+      "contract": "CT-2025-014",
+      "reviewDate": "2027-03-15",
+      "contact": "soporte@hostingsur.example"
+    },
+    {
+      "id": 2,
+      "name": "DatosSegura S.A.",
+      "service": "Copias de seguridad gestionadas",
+      "criticality": "MEDIUM",
+      "contract": "CT-2024-087",
+      "reviewDate": "2026-10-01",
+      "contact": "cuentas@datossegura.example"
+    },
+    {
+      "id": 3,
+      "name": "ColasPro Ltd.",
+      "service": "Mensajería gestionada",
+      "criticality": "CRITICAL",
+      "contract": "CT-2026-003",
+      "reviewDate": "2027-06-30",
+      "contact": "help@colaspro.example"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": 1,
+      "cveId": "VFU-0001",
+      "title": "Ejecución remota de código en API de pagos",
+      "description": "Un endpoint sin autenticar permite ejecutar comandos en el servidor.",
+      "publishedAt": "2026-01-05",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "score": 9.8,
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "assetIds": [
+        1
+      ],
+      "owner": "ana.ruiz",
+      "dueDate": "2026-12-20",
+      "evidence": ""
+    },
+    {
+      "id": 2,
+      "cveId": "VFU-0002",
+      "title": "Inyección en motor de plantillas del portal",
+      "description": "Entrada no saneada en plantillas del portal de clientes.",
+      "publishedAt": "2026-02-06",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "score": 10,
+      "severity": "CRITICAL",
+      "status": "PENDING",
+      "assetIds": [
+        1,
+        2
+      ],
+      "owner": "luis.vega",
+      "dueDate": "2026-12-15",
+      "evidence": ""
+    },
+    {
+      "id": 3,
+      "cveId": "VFU-0003",
+      "title": "Inyección SQL en consulta de movimientos",
+      "description": "Parámetro de filtro concatenado en una consulta SQL.",
+      "publishedAt": "2026-03-07",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+      "score": 8.1,
+      "severity": "HIGH",
+      "status": "PENDING",
+      "assetIds": [
+        3
+      ],
+      "owner": "marta.lopez",
+      "dueDate": "2026-12-30",
+      "evidence": ""
+    },
+    {
+      "id": 4,
+      "cveId": "VFU-0004",
+      "title": "Fuga de memoria con datos sensibles en TLS",
+      "description": "Lectura fuera de límites expone fragmentos de memoria.",
+      "publishedAt": "2026-04-08",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "score": 7.5,
+      "severity": "HIGH",
+      "status": "RESOLVED",
+      "assetIds": [
+        2
+      ],
+      "owner": "ana.ruiz",
+      "dueDate": "2026-11-30",
+      "evidence": "Parche aplicado y verificado en preproducción."
+    },
+    {
+      "id": 5,
+      "cveId": "VFU-0005",
+      "title": "XSS almacenado en comentarios internos",
+      "description": "El campo de comentarios no codifica la salida HTML.",
+      "publishedAt": "2026-05-09",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "score": 6.1,
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "assetIds": [
+        4
+      ],
+      "owner": "luis.vega",
+      "dueDate": "2026-12-04",
+      "evidence": ""
+    },
+    {
+      "id": 6,
+      "cveId": "VFU-0006",
+      "title": "Deserialización insegura en cola de mensajes",
+      "description": "Objetos no confiables se deserializan sin lista blanca.",
+      "publishedAt": "2026-06-10",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "score": 8.1,
+      "severity": "HIGH",
+      "status": "OPEN",
+      "assetIds": [
+        5
+      ],
+      "owner": "marta.lopez",
+      "dueDate": "2027-01-10",
+      "evidence": ""
+    },
+    {
+      "id": 7,
+      "cveId": "VFU-0007",
+      "title": "Escalada de privilegios local en el servidor de aplicaciones",
+      "description": "Permisos excesivos en un binario con setuid.",
+      "publishedAt": "2026-07-11",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "score": 7.8,
+      "severity": "HIGH",
+      "status": "PENDING",
+      "assetIds": [
+        2
+      ],
+      "owner": "ana.ruiz",
+      "dueDate": "2026-12-22",
+      "evidence": ""
+    },
+    {
+      "id": 8,
+      "cveId": "VFU-0008",
+      "title": "Control de acceso roto en listado de clientes",
+      "description": "Falta comprobar la propiedad del recurso (IDOR).",
+      "publishedAt": "2026-08-12",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "score": 5.4,
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "assetIds": [
+        1,
+        4
+      ],
+      "owner": "luis.vega",
+      "dueDate": "2026-12-08",
+      "evidence": ""
+    },
+    {
+      "id": 9,
+      "cveId": "VFU-0009",
+      "title": "Denegación de servicio por petición malformada",
+      "description": "Una cabecera sobredimensionada agota los hilos.",
+      "publishedAt": "2026-09-13",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "score": 7.5,
+      "severity": "HIGH",
+      "status": "CLOSED",
+      "assetIds": [
+        5
+      ],
+      "owner": "marta.lopez",
+      "dueDate": "2026-10-31",
+      "evidence": "Parche aplicado y verificado en preproducción."
+    },
+    {
+      "id": 10,
+      "cveId": "VFU-0010",
+      "title": "Credenciales por defecto en consola de administración",
+      "description": "La consola mantiene un usuario de fábrica.",
+      "publishedAt": "2026-01-14",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+      "score": 7.2,
+      "severity": "HIGH",
+      "status": "PENDING",
+      "assetIds": [
+        3
+      ],
+      "owner": "ana.ruiz",
+      "dueDate": "2026-12-18",
+      "evidence": ""
+    },
+    {
+      "id": 11,
+      "cveId": "VFU-0011",
+      "title": "Protocolo de descubrimiento expuesto en la red interna",
+      "description": "Servicio de descubrimiento sin autenticación en VLAN de gestión.",
+      "publishedAt": "2026-02-15",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+      "score": 6.3,
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "assetIds": [
+        6
+      ],
+      "owner": "luis.vega",
+      "dueDate": "2027-02-15",
+      "evidence": ""
+    },
+    {
+      "id": 12,
+      "cveId": "VFU-0012",
+      "title": "Divulgación de versión en cabeceras HTTP",
+      "description": "Las cabeceras revelan versiones exactas del servidor.",
+      "publishedAt": "2026-03-16",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:N/A:N",
+      "score": 3.5,
+      "severity": "LOW",
+      "status": "CLOSED",
+      "assetIds": [
+        1,
+        4
+      ],
+      "owner": "marta.lopez",
+      "dueDate": "2026-09-30",
+      "evidence": "Parche aplicado y verificado en preproducción."
+    },
+    {
+      "id": 13,
+      "cveId": "VFU-0013",
+      "title": "Ejecución remota por componente de logging desactualizado",
+      "description": "Biblioteca de logs vulnerable a evaluación de expresiones remotas.",
+      "publishedAt": "2026-04-17",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "score": 9.8,
+      "severity": "CRITICAL",
+      "status": "PENDING",
+      "assetIds": [
+        1
+      ],
+      "owner": "ana.ruiz",
+      "dueDate": "2026-12-12",
+      "evidence": ""
+    },
+    {
+      "id": 14,
+      "cveId": "VFU-0014",
+      "title": "Acceso físico al puerto de diagnóstico del terminal",
+      "description": "Puerto de servicio sin protección en el terminal.",
+      "publishedAt": "2026-05-18",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "score": 3.5,
+      "severity": "LOW",
+      "status": "OPEN",
+      "assetIds": [
+        6
+      ],
+      "owner": "luis.vega",
+      "dueDate": "2027-03-01",
+      "evidence": ""
+    },
+    {
+      "id": 15,
+      "cveId": "VFU-0015",
+      "title": "Falta de límite de intentos en el inicio de sesión",
+      "description": "Sin control de fuerza bruta en la API de autenticación.",
+      "publishedAt": "2026-06-19",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "assetIds": [
+        1,
+        4
+      ],
+      "owner": "marta.lopez",
+      "dueDate": "2027-01-20",
+      "evidence": ""
+    },
+    {
+      "id": 16,
+      "cveId": "VFU-0016",
+      "title": "Certificado TLS con cadena incompleta",
+      "description": "El servidor no envía el certificado intermedio.",
+      "publishedAt": "2026-07-20",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:L",
+      "score": 5,
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "assetIds": [
+        3
+      ],
+      "owner": "ana.ruiz",
+      "dueDate": "2026-11-15",
+      "evidence": "Parche aplicado y verificado en preproducción."
+    },
+    {
+      "id": 17,
+      "cveId": "VFU-0017",
+      "title": "Redirección abierta tras el inicio de sesión",
+      "description": "El parámetro de retorno no se valida.",
+      "publishedAt": "2026-08-21",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:N",
+      "score": 7.1,
+      "severity": "HIGH",
+      "status": "OPEN",
+      "assetIds": [
+        4
+      ],
+      "owner": "luis.vega",
+      "dueDate": "2027-02-10",
+      "evidence": ""
+    },
+    {
+      "id": 18,
+      "cveId": "VFU-0018",
+      "title": "Secretos legibles en copia de seguridad local",
+      "description": "Las copias contienen variables de entorno sin cifrar.",
+      "publishedAt": "2026-09-22",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "score": 4.7,
+      "severity": "MEDIUM",
+      "status": "PENDING",
+      "assetIds": [
+        3,
+        5
+      ],
+      "owner": "marta.lopez",
+      "dueDate": "2027-01-05",
+      "evidence": ""
+    },
+    {
+      "id": 19,
+      "cveId": "VFU-0019",
+      "title": "Listado de directorios habilitado en servidor estático",
+      "description": "Autoindex activo en la ruta de recursos.",
+      "publishedAt": "2026-01-23",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "status": "CLOSED",
+      "assetIds": [
+        4
+      ],
+      "owner": "ana.ruiz",
+      "dueDate": "2026-10-15",
+      "evidence": "Parche aplicado y verificado en preproducción."
+    },
+    {
+      "id": 20,
+      "cveId": "VFU-0020",
+      "title": "Salto de contenedor por montaje del socket de Docker",
+      "description": "El contenedor monta el socket del demonio.",
+      "publishedAt": "2026-02-24",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+      "score": 9.9,
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "assetIds": [
+        5,
+        2
+      ],
+      "owner": "luis.vega",
+      "dueDate": "2026-12-28",
+      "evidence": ""
+    },
+    {
+      "id": 21,
+      "cveId": "VFU-0021",
+      "title": "Cabecera de seguridad ausente (CSP) en el portal",
+      "description": "Sin política CSP, se facilita la inyección de scripts.",
+      "publishedAt": "2026-03-25",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N",
+      "score": 4.2,
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "assetIds": [
+        4
+      ],
+      "owner": "marta.lopez",
+      "dueDate": "2027-02-25",
+      "evidence": ""
+    },
+    {
+      "id": 22,
+      "cveId": "VFU-0022",
+      "title": "Cierre inesperado de la app de escritorio con fichero largo",
+      "description": "La importación de un fichero muy largo bloquea el proceso.",
+      "publishedAt": "2026-04-26",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L",
+      "score": 3.3,
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "assetIds": [
+        6
+      ],
+      "owner": "ana.ruiz",
+      "dueDate": "2026-11-20",
+      "evidence": "Parche aplicado y verificado en preproducción."
+    },
+    {
+      "id": 23,
+      "cveId": "VFU-0023",
+      "title": "Exposición de métricas internas sin autenticación",
+      "description": "El endpoint de métricas es accesible desde la red de gestión.",
+      "publishedAt": "2026-05-27",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:L/I:L/A:L",
+      "score": 4.7,
+      "severity": "MEDIUM",
+      "status": "PENDING",
+      "assetIds": [
+        2
+      ],
+      "owner": "luis.vega",
+      "dueDate": "2027-01-30",
+      "evidence": ""
+    },
+    {
+      "id": 24,
+      "cveId": "VFU-0024",
+      "title": "Modificación de pedidos sin firma de integridad",
+      "description": "Los mensajes entre servicios no se firman.",
+      "publishedAt": "2026-06-28",
+      "cvssVersion": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "score": 7.5,
+      "severity": "HIGH",
+      "status": "OPEN",
+      "assetIds": [
+        5
+      ],
+      "owner": "marta.lopez",
+      "dueDate": "2026-12-19",
+      "evidence": ""
+    },
+    {
+      "id": 25,
+      "cveId": "VFU-0025",
+      "title": "Compromiso total de pasarela por fallo de validación",
+      "description": "Entrada manipulada permite control total del servicio.",
+      "publishedAt": "2026-10-02",
+      "cvssVersion": "4.0",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "score": 9.3,
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "assetIds": [
+        1
+      ],
+      "owner": "ana.ruiz",
+      "dueDate": "2026-12-14",
+      "evidence": ""
+    },
+    {
+      "id": 26,
+      "cveId": "VFU-0026",
+      "title": "Lectura no autorizada de expedientes",
+      "description": "Un parámetro permite leer registros ajenos.",
+      "publishedAt": "2026-10-09",
+      "cvssVersion": "4.0",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+      "score": 8.7,
+      "severity": "HIGH",
+      "status": "PENDING",
+      "assetIds": [
+        3
+      ],
+      "owner": "marta.lopez",
+      "dueDate": "2027-01-08",
+      "evidence": ""
+    }
+  ]
+}

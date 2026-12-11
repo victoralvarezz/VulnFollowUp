@@ -1,0 +1,16 @@
+{
+  "sinPaginar_500": {
+    "raw": 197420,
+    "gzip": 7151
+  },
+  "pagina_25": {
+    "raw": 9896,
+    "gzip": 2425
+  },
+  "pagina_10": {
+    "raw": 3923,
+    "gzip": 1211
+  },
+  "ahorroRawPct25": 95,
+  "ahorroGzipPct25": 66.1
+}

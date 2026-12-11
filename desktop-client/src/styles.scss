@@ -1,0 +1,125 @@
+/* VulnFollowUp · tokens de diseño (ver docs/di/guia-de-estilo). Contrastes verificados con tools/contrast.py */
+:root {
+  --vf-font: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --vf-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --vf-bg: #F4F6F9;  --vf-surface: #FFFFFF;  --vf-surface-2: #EEF2F6;
+  --vf-ink: #0F1B2D; --vf-muted: #475467;    --vf-border: #D5DCE5; --vf-input-border: #6B7A8D;
+  --vf-primary: #0A6A78; --vf-primary-ink: #FFFFFF; --vf-primary-soft: #DDF1F4;
+  --vf-nav: #0F1B2D; --vf-nav-ink: #DCE6F2; --vf-nav-active: #0A6A78;
+  --vf-focus: #0B4DBB;
+  --vf-danger: #B42318;
+
+  --vf-crit-fg: #9F1C13; --vf-crit-bg: #FDE7E4; --vf-crit-solid: #C0392B;
+  --vf-high-fg: #9A3F06; --vf-high-bg: #FDEBD3; --vf-high-solid: #D9730D;
+  --vf-med-fg:  #6E5200; --vf-med-bg:  #FFF1C2; --vf-med-solid:  #C79A00;
+  --vf-low-fg:  #0B5B36; --vf-low-bg:  #D5F5E3; --vf-low-solid:  #2E9E67;
+  --vf-none-fg: #3F4A5A; --vf-none-bg: #E6EAF0; --vf-none-solid: #8A97A8;
+  /* Estados de remediación: familia distinta a la de severidad para no confundirlas */
+  --vf-st-open: #4F5FD6; --vf-st-pending: #0A6A78; --vf-st-resolved: #2E8B57; --vf-st-closed: #8A97A8;
+
+  --vf-radius: 10px; --vf-radius-sm: 6px; --vf-shadow: 0 1px 2px rgba(15, 27, 45, .08);
+  --vf-space: 8px;
+
+  --ion-font-family: var(--vf-font);
+  --ion-background-color: var(--vf-bg);
+  --ion-text-color: var(--vf-ink);
+  --ion-color-primary: var(--vf-primary);
+  --ion-color-primary-contrast: var(--vf-primary-ink);
+  --ion-toolbar-background: var(--vf-surface);
+  --ion-toolbar-color: var(--vf-ink);
+  --ion-item-background: transparent;
+  --ion-card-background: var(--vf-surface);
+}
+
+/* Modo oscuro: fondos oscuros (menos luz emitida en pantallas OLED) con contraste ≥ 4,5:1 */
+:root.ion-palette-dark {
+  --vf-bg: #0E1621; --vf-surface: #16202D; --vf-surface-2: #1D2938;
+  --vf-ink: #E8EEF5; --vf-muted: #A9B6C6; --vf-border: #2C3A4C; --vf-input-border: #7F8FA4;
+  --vf-primary: #5CC8D7; --vf-primary-ink: #06232A; --vf-primary-soft: #12353C;
+  --vf-nav: #0A111A; --vf-nav-ink: #C9D5E3; --vf-nav-active: #1B5C66;
+  --vf-focus: #8CB4FF; --vf-danger: #FFB4AB;
+  --vf-crit-fg: #FFB4AB; --vf-crit-bg: #4A1511; --vf-high-fg: #FFC48A; --vf-high-bg: #4A2406;
+  --vf-med-fg: #F5D77A;  --vf-med-bg: #3F3000;  --vf-low-fg: #8FE3B3;  --vf-low-bg: #0B3A22;
+  --vf-none-fg: #C3CEDB; --vf-none-bg: #2A3545;
+  --vf-crit-solid: #FF8A7A; --vf-high-solid: #FFA64D; --vf-med-solid: #F2C94C; --vf-low-solid: #5BD393; --vf-none-solid: #8A97A8;
+  --vf-shadow: none;
+}
+
+html { font-size: 100%; }
+body { font-family: var(--vf-font); line-height: 1.5; letter-spacing: .005em; }
+h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -.005em; }
+h1 { font-size: 1.75rem; font-weight: 700; }
+h2 { font-size: 1.25rem; font-weight: 700; }
+h3 { font-size: 1.0625rem; font-weight: 700; }
+code, .mono { font-family: var(--vf-mono); font-size: .875rem; }
+a { color: var(--vf-primary); text-underline-offset: 3px; }
+
+/* Foco de teclado visible en todo el producto (WCAG 2.4.7 / 2.4.11) */
+:focus-visible { outline: 3px solid var(--vf-focus); outline-offset: 2px; border-radius: 4px; }
+.skip-link {
+  position: absolute; left: 12px; top: -64px; z-index: 10000; padding: 10px 16px;
+  background: var(--vf-ink); color: var(--vf-bg); border-radius: var(--vf-radius-sm); font-weight: 700;
+  &:focus { top: 12px; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Componentes compartidos */
+.page { max-width: 1240px; margin: 0 auto; padding: 24px 24px 48px; }
+@media (max-width: 640px) { .page { padding: 16px 14px 40px; } }
+.page-head { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; justify-content: space-between; margin-bottom: 20px;
+  p { margin: 4px 0 0; color: var(--vf-muted); max-width: 62ch; } }
+.card { background: var(--vf-surface); border: 1px solid var(--vf-border); border-radius: var(--vf-radius); box-shadow: var(--vf-shadow); padding: 20px; }
+.card + .card { margin-top: 16px; }
+.muted { color: var(--vf-muted); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.grid { display: grid; gap: 16px; }
+
+.btn { --b: var(--vf-primary); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
+  border: 2px solid var(--b); border-radius: var(--vf-radius-sm); background: var(--b); color: var(--vf-primary-ink);
+  font: inherit; font-weight: 700; cursor: pointer;
+  &:hover { filter: brightness(1.08); }
+  &.ghost { background: transparent; color: var(--vf-primary); }
+  &.danger { --b: var(--vf-danger); color: #fff; }
+  &[disabled] { opacity: .55; cursor: not-allowed; filter: none; } }
+.btn-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--vf-border); border-radius: var(--vf-radius-sm);
+  background: var(--vf-surface); color: var(--vf-ink); cursor: pointer; font-size: 1.25rem; }
+
+/* Insignias: color + icono + texto (nunca solo color; WCAG 1.4.1) */
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 8px; border-radius: 999px; font-size: .8125rem; font-weight: 700; white-space: nowrap; }
+.sev-CRITICAL { background: var(--vf-crit-bg); color: var(--vf-crit-fg); }
+.sev-HIGH     { background: var(--vf-high-bg); color: var(--vf-high-fg); }
+.sev-MEDIUM   { background: var(--vf-med-bg);  color: var(--vf-med-fg); }
+.sev-LOW      { background: var(--vf-low-bg);  color: var(--vf-low-fg); }
+.sev-NONE     { background: var(--vf-none-bg); color: var(--vf-none-fg); }
+.st { background: var(--vf-surface-2); color: var(--vf-ink); border: 1px solid var(--vf-border); }
+.st-OPEN { border-style: dashed; border-color: var(--vf-st-open); } .st-PENDING { border-color: var(--vf-st-pending); border-width: 2px; }
+.st-RESOLVED { border-color: var(--vf-st-resolved); } .st-CLOSED { color: var(--vf-muted); }
+
+/* Tablas semánticas */
+.table-wrap { overflow-x: auto; border: 1px solid var(--vf-border); border-radius: var(--vf-radius); background: var(--vf-surface); }
+table.data { width: 100%; border-collapse: collapse; min-width: 640px;
+  caption { text-align: left; padding: 14px 16px; font-weight: 700; }
+  th, td { padding: 12px 16px; text-align: left; border-top: 1px solid var(--vf-border); vertical-align: middle; }
+  thead th { background: var(--vf-surface-2); font-size: .8125rem; color: var(--vf-muted); font-weight: 700; border-top: 0; }
+  tbody tr:hover { background: var(--vf-surface-2); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.nowrap { white-space: nowrap; }
+  th button { all: unset; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; font-weight: 700; color: inherit;
+    &:focus-visible { outline: 3px solid var(--vf-focus); outline-offset: 2px; } } }
+.sev-edge td:first-child { box-shadow: inset 4px 0 0 var(--edge, transparent); }
+.edge-CRITICAL { --edge: var(--vf-crit-solid); } .edge-HIGH { --edge: var(--vf-high-solid); }
+.edge-MEDIUM { --edge: var(--vf-med-solid); } .edge-LOW { --edge: var(--vf-low-solid); } .edge-NONE { --edge: var(--vf-none-solid); }
+
+/* Formularios */
+.form-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.field-error { color: var(--vf-danger); font-size: .875rem; margin: 6px 2px 0; display: flex; gap: 6px; font-weight: 700; }
+.hint { color: var(--vf-muted); font-size: .875rem; margin: 6px 2px 0; }
+ion-input, ion-select, ion-textarea, ion-datetime-button {
+  --border-color: var(--vf-input-border); --border-width: 1px; --color: var(--vf-ink);
+  --placeholder-color: var(--vf-muted); --placeholder-opacity: 1; --highlight-color-focused: var(--vf-focus);
+  --highlight-color-invalid: var(--vf-danger); --padding-start: 12px; font-size: 1rem; }
+ion-input.ion-invalid.ion-touched, ion-select.ion-invalid.ion-touched, ion-textarea.ion-invalid.ion-touched { --border-color: var(--vf-danger); --border-width: 2px; }
+ion-modal { --border-radius: var(--vf-radius); --background: var(--vf-surface); }
+ion-toast { --border-radius: var(--vf-radius-sm); font-family: var(--vf-font); }

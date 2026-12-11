@@ -1,0 +1,61 @@
+{
+  "generated": "2026-12-10T22:45:43.754Z",
+  "firstLoad": {
+    "baseline": {
+      "requests": 23,
+      "totalBytes": 362326,
+      "byType": {
+        "Document": {
+          "n": 1,
+          "bytes": 2702
+        },
+        "Script": {
+          "n": 20,
+          "bytes": 335914
+        },
+        "Font": {
+          "n": 1,
+          "bytes": 17360
+        },
+        "Stylesheet": {
+          "n": 1,
+          "bytes": 6350
+        }
+      }
+    },
+    "optimized": {
+      "requests": 31,
+      "totalBytes": 301579,
+      "byType": {
+        "Document": {
+          "n": 1,
+          "bytes": 2772
+        },
+        "Script": {
+          "n": 27,
+          "bytes": 257349
+        },
+        "Stylesheet": {
+          "n": 1,
+          "bytes": 6422
+        },
+        "Font": {
+          "n": 2,
+          "bytes": 35036
+        }
+      }
+    }
+  },
+  "session": {
+    "noCache": {
+      "network": 16,
+      "cached": 0,
+      "bytes": 36265
+    },
+    "withCache": {
+      "network": 7,
+      "cached": 9,
+      "bytes": 31004
+    }
+  }
+}
